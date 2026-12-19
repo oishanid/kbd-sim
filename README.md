@@ -65,9 +65,9 @@ key("Enter", "ENTER", 9, true)   // code, label, width, is it a blue accent key?
 - `span` is how wide the key is
 - the last value marks the blue keys
  
-**The grid.** Each row is a CSS grid with 64 columns (16 key widths, 4 columns each). A normal key spans 4 columns, Shift spans 9, and Space spans 25. Every row adds up to exactly 64, which is what keeps the edges lined up.
+**The grid.** Each row is a CSS grid with 64 columns. A normal key spans 4 columns, Shift spans 9, and Space spans 25 so every row adds up to exactly 64, which is what keeps the edges lined up.
  
-**Building the board.** `build.js` loops over the layout and creates two nested elements per key. The outer one holds its spot in the grid and never moves. The inner one, the keycap, is what you see and what animates. That way pressing a key doesn't push surrounding keys around.
+**Building the board.** `build.js` loops over the layout and creates two nested elements per key. The outer element keeps its spot in the grid and never moves and the inner one (keycap), is what you see and what animates. This way pressing a key doesn't push surrounding keys around.
  
 **Pressing keys.** `input.js` adds a `pressed` class to the matching keycap on `keydown` and removes it on `keyup`.
  
@@ -75,7 +75,7 @@ key("Enter", "ENTER", 9, true)   // code, label, width, is it a blue accent key?
 
 ## 🐛 Bugs I ran into
  
-- **The first row was shorter than the others.** The function row's spacing added up to more than 64 columns, so the last item wrapped onto a second line and squashed the whole row. Fixing the math fixed the row.
+- **The first row was shorter than the others.** The function row's spacing added up to more than 64 columns, so the last item wrapped onto a second line and squashed the whole row. Once I realized and fixed the math, the row was fixed.
 - **My `pressed` class went on the wrong element.** The `data-code` lives on the outer key, not the keycap, so my CSS never matched. I had to search inside it for the keycap.
 
 ## 📚 What I learned
